@@ -3,20 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.github.com https://gist.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.github.com https://gist.githubusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Landscaping">
+<meta name="lt-token" content="phone">
 <title>Landscaping Terminal</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="phone.css">
 </head>
-<body>
-<header><b>LANDSCAPING</b><span id="state">Not set up</span></header>
-<main id="main"></main>
-<nav id="tabs"></nav>
+<body data-theme="dark">
+<header>
+  <button id="toggle" type="button" aria-label="Menu">☰</button>
+  <span class="brand">LANDSCAPING</span>
+  <span id="crumb"></span>
+  <span id="mode"></span>
+  <input id="search" type="search" placeholder="Search records" aria-label="Search records">
+  <button id="palette-btn" type="button">⌘K</button>
+</header>
+<nav id="nav" aria-label="Modules"></nav>
+<main id="main" tabindex="-1"></main>
+<aside id="panel" hidden aria-label="Record details"></aside>
+<div id="palette" hidden><div class="box"><input id="palette-input" placeholder="Go to page or action" aria-label="Command"><ul id="palette-list"></ul></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<footer id="status"></footer>
+<div id="gate"><div class="card">
+  <h1>Landscaping Terminal</h1>
+  <p id="gate-note" class="sub">Loading…</p>
+  <div id="gate-form" hidden>
+    <p class="sub">Turn on Phone sync on your Mac first, then enter the same token and passphrase here.</p>
+    <input id="gate-token" type="password" autocomplete="off" aria-label="GitHub token" placeholder="GitHub token">
+    <input id="gate-pass" type="password" autocomplete="off" aria-label="Sync passphrase" placeholder="Sync passphrase">
+    <button id="gate-join" type="button" class="primary">Join</button>
+    <button id="gate-skip" type="button">Look around with no records</button>
+    <p class="sub">Without joining you see an empty app. Anything entered there is replaced when you join.</p>
+  </div>
+</div></div>
 <script src="cloud.js"></script>
+<script src="bridge.js"></script>
+<script src="core.js"></script>
+<script src="pages.js"></script>
+<script src="world3d.js"></script>
+<script src="sim.js"></script>
+<script src="phone.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
